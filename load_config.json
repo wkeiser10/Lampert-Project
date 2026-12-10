@@ -1,0 +1,81 @@
+{
+  "_comment": "Author-Coded Dataset Loader config — Codebook v1.3. Add a block per dataset as files arrive in the Lampert folder. Set enabled=true once the file is present.",
+  "datasets": [
+    {
+      "id": "AIGS_Feldstein",
+      "enabled": true,
+      "source_dataset": "AIGS_Feldstein",
+      "file": "Research Datasets/AIGS_Eg:UAE:MRC.csv",
+      "file_type": "csv",
+      "license": "Carnegie public report — cite on use",
+      "source_url_default": "https://carnegieendowment.org/2019/09/17/global-expansion-of-ai-surveillance-pub-79847",
+      "country_col": "Country",
+      "country_map": {
+        "Egypt": "EGY",
+        "UAE": "ARE",
+        "Morocco": "MAR"
+      },
+      "year_col": "Year",
+      "title_col": "Title",
+      "tags_col": "Key Tags"
+    },
+    {
+      "id": "AidData_GCDFv3",
+      "enabled": true,
+      "source_dataset": "AidData_GCDFv3",
+      "file": "Research Datasets/AidDatasGlobalChineseDevelopmentFinanceDataset_v3.0.numbers",
+      "file_type": "numbers",
+      "sheet_index": 4,
+      "license": "CC BY 4.0",
+      "source_url_default": "https://www.aiddata.org/data/aiddatas-global-chinese-development-finance-dataset-version-3-0"
+    },
+    {
+      "_comment": "Stub — enable once CSIS Reconnecting Asia export is in the Lampert folder. Check column names on arrival.",
+      "id": "CSIS_ReconnectingAsia",
+      "enabled": false,
+      "source_dataset": "CSIS_ReconnectingAsia",
+      "file": "CSIS_ReconnectingAsia.csv",
+      "file_type": "csv",
+      "license": "CSIS terms — cite on use",
+      "source_url_default": "https://reconnectingasia.csis.org/database/",
+      "country_col": "Country",
+      "country_map": {
+        "Egypt": "EGY",
+        "United Arab Emirates": "ARE",
+        "Morocco": "MAR"
+      }
+    },
+    {
+      "_comment": "Stub — Freedom House FOTN is primarily DV/context data. Enable only if mapping specific procurement mentions from FOTN country reports.",
+      "id": "FreedomHouse_FOTN",
+      "enabled": false,
+      "source_dataset": "FreedomHouse_FOTN",
+      "file": "FreedomHouse_FOTN.csv",
+      "file_type": "csv",
+      "license": "Freedom House terms — non-commercial research use; cite on use",
+      "source_url_default": "https://freedomhouse.org/report/freedom-on-the-net",
+      "country_col": "Country",
+      "country_map": {
+        "Egypt": "EGY",
+        "United Arab Emirates": "ARE",
+        "Morocco": "MAR"
+      }
+    },
+    {
+      "_comment": "Stub — V-Dem is DV/covariate data, not procurement records. Enable only if mapping specific V-Dem indicators as covariates onto the panel.",
+      "id": "VDem",
+      "enabled": false,
+      "source_dataset": "VDem",
+      "file": "VDem.csv",
+      "file_type": "csv",
+      "license": "CC BY 4.0",
+      "source_url_default": "https://www.v-dem.net/data/the-v-dem-dataset/",
+      "country_col": "country_name",
+      "country_map": {
+        "Egypt": "EGY",
+        "United Arab Emirates": "ARE",
+        "Morocco": "MAR"
+      }
+    }
+  ]
+}

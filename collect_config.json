@@ -1,0 +1,767 @@
+{
+  "_comment": "Surveillance Procurement Extraction Pipeline — source config. Codebook v1.2.",
+  "_instructions": "To add a new source: copy a block, set enabled=true, fill in url/headers/payload/response. Set method to POST or GET.",
+  "sources": [
+    {
+      "id": "huawei_egypt",
+      "enabled": true,
+      "country": "EGY",
+      "vendor": "Huawei",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "POST",
+      "url": "https://www.huawei.com/hwp_ai_isearch_service/msc/hwp_ai_isearch_search_public?searchService=www-search",
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Origin": "https://www.huawei.com",
+        "Referer": "https://www.huawei.com/en/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+      },
+      "payload": {
+        "websiteId": "36eacc0c64c54804827c3f4922e87328",
+        "searchTxt": "Egypt",
+        "customParam": {"site": "en", "type": ""},
+        "sortField": "_score",
+        "pageSize": 50,
+        "pageNum": 1
+      },
+      "pagination": { "size": 50 },
+      "response": {
+        "results_path": ["data", "data"],
+        "total_path": ["data", "total"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "releaseTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "id": "huawei_uae",
+      "enabled": true,
+      "country": "ARE",
+      "vendor": "Huawei",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "POST",
+      "url": "https://www.huawei.com/hwp_ai_isearch_service/msc/hwp_ai_isearch_search_public?searchService=www-search",
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Origin": "https://www.huawei.com",
+        "Referer": "https://www.huawei.com/en/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+      },
+      "payload": {
+        "websiteId": "36eacc0c64c54804827c3f4922e87328",
+        "searchTxt": "United Arab Emirates",
+        "customParam": {"site": "en", "type": ""},
+        "sortField": "_score",
+        "pageSize": 50,
+        "pageNum": 1
+      },
+      "pagination": { "size": 50 },
+      "response": {
+        "results_path": ["data", "data"],
+        "total_path": ["data", "total"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "releaseTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "id": "huawei_morocco",
+      "enabled": true,
+      "country": "MAR",
+      "vendor": "Huawei",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "POST",
+      "url": "https://www.huawei.com/hwp_ai_isearch_service/msc/hwp_ai_isearch_search_public?searchService=www-search",
+      "headers": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Origin": "https://www.huawei.com",
+        "Referer": "https://www.huawei.com/en/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
+      },
+      "payload": {
+        "websiteId": "36eacc0c64c54804827c3f4922e87328",
+        "searchTxt": "Morocco",
+        "customParam": {"site": "en", "type": ""},
+        "sortField": "_score",
+        "pageSize": 50,
+        "pageNum": 1
+      },
+      "pagination": { "size": 50 },
+      "response": {
+        "results_path": ["data", "data"],
+        "total_path": ["data", "total"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "releaseTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Requires fresh Akamai session cookies from browser devtools — paste into the 'cookies' object below before enabling. The response schema is confirmed (data.result list, nextPage boolean). subcategory=Cases is highest-value (deployment case studies); subcategory=News captures announcements. DO NOT use subcategory=Products — those pages only mention Egypt/UAE in the 'supported countries' list and contain no procurement events. Pagination: start is a row offset (0, 10, 20…), num is page size; nextPage=false terminates.",
+      "id": "hikvision_egypt_cases",
+      "enabled": false,
+      "country": "EGY",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "Egypt",
+        "subcategory": "Cases",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Hikvision URL list — paste any Hikvision case study, news, or product page URLs here. No API or cookies needed. Set method=URL_LIST. Add default_event_type=product_listing for product pages with no deal date. Run: python3 collect.py --source hikvision_urls",
+      "id": "hikvision_urls",
+      "enabled": true,
+      "country": "EGY",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "URL_LIST",
+      "urls": [
+        "https://www.hikvision.com/us-en/newsroom/latest-news/2023/hikvision-and-egypt-post-office-sign-mou/",
+        "https://www.hikvision.com/us-en/products/network-products/explosion-proof-and-anti-corrosion-series/Explosion-Proof-Series/?q=egypt&pageNum=1&position=1&hiksearch=true",
+        "https://www.hikvision.com/us-en/products/network-products/network-video-recorders/value-series/ds-7608nxi-i2-8p-s/?q=egypt&pageNum=1&position=2&hiksearch=true",
+         "https://www.hikvision.com/us-en/products/network-products/explosion-proof-and-anti-corrosion-series/?q=egypt&pageNum=1&position=3&hiksearch=true",
+         "https://www.hikvision.com/us-en/products/network-products/network-video-recorders/value-series/ds-7732nxi-i4-16p-s/?q=egypt&pageNum=1&position=4&hiksearch=true",
+         "https://www.hikvision.com/us-en/products/network-products/network-video-recorders/value-series/ds-7732nxi-i4-s/?q=egypt&pageNum=1&position=5&hiksearch=true",
+         "https://www.hikvision.com/us-en/products/network-products/network-video-recorders/value-series/ds-7616nxi-i2-16p-s/?q=egypt&pageNum=1&position=6&hiksearch=true"
+      ],
+      "default_event_type": "product_listing"
+    },
+    {
+      "id": "alibaba_egypt_urls",
+      "enabled": true,
+      "country": "EGY",
+      "vendor": "Alibaba",
+      "vendor_chinese": true,
+      "source_type": "buyer_gov",
+      "source_language": "en",
+      "method": "URL_LIST",
+      "urls": [
+        "https://upa.gov.eg/upa-and-alibaba-group-explore-collaboration/"
+      ]
+    },
+    {
+      "id": "alibaba_uae_urls",
+      "enabled": true,
+      "country": "ARE",
+      "vendor": "Alibaba Cloud",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "URL_LIST",
+      "urls": [
+        "https://www.alibabacloud.com/en/press-room/alibaba-cloud-launches-second-data-center-in-dubai",
+        "https://www.alibabacloud.com/blog/alibaba-cloud-collaborates-with-dubai-holding-to-upgrade-data-centre-to-better-serve-local-customers_599775"
+      ]
+    },
+    {
+      "id": "dahua_urls",
+      "enabled": true,
+      "country": "MAR",
+      "vendor": "Dahua",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "URL_LIST",
+      "urls": [
+        "https://www.dahuasecurity.com/about-dahua/news-events/success-case/dahua-megapixel-ip-solution-secures-economic-pillar-industry-in-morocco",
+        "https://www.dahuasecurity.com/about-dahua/news-events/success-case/dahua-technology-enhances-security-for-bank-bmci-in-morocco",
+        "https://www.dahuasecurity.com/about-dahua/news-events/success-case/dahua-technology-took-off-in-morocco"
+      ]
+    },
+    {
+      "_comment": "Hikvision Egypt — News announcements. Same cookie requirement as hikvision_egypt_cases.",
+      "id": "hikvision_egypt_news",
+      "enabled": false,
+      "country": "EGY",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "Egypt",
+        "subcategory": "News",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Hikvision UAE — Cases. Keyword 'United Arab Emirates' gets more hits than 'UAE'.",
+      "id": "hikvision_uae_cases",
+      "enabled": false,
+      "country": "ARE",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "United Arab Emirates",
+        "subcategory": "Cases",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Hikvision UAE — News.",
+      "id": "hikvision_uae_news",
+      "enabled": false,
+      "country": "ARE",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "United Arab Emirates",
+        "subcategory": "News",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Hikvision Morocco — Cases.",
+      "id": "hikvision_morocco_cases",
+      "enabled": false,
+      "country": "MAR",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "Morocco",
+        "subcategory": "Cases",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Hikvision Morocco — News.",
+      "id": "hikvision_morocco_news",
+      "enabled": false,
+      "country": "MAR",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "Morocco",
+        "subcategory": "News",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Hikvision product catalog — Egypt as supported market. subcategory=Products pages list countries where each product is sold. No deal date or buyer; all records encoded as product_listing. Only surveillance-relevant products will pass the procurement keyword filter (cameras, NVRs with facial recognition, access control). Requires fresh Akamai session cookies.",
+      "id": "hikvision_egypt_products",
+      "enabled": false,
+      "country": "EGY",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "default_event_type": "product_listing",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "Egypt",
+        "subcategory": "Products",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Hikvision product catalog — UAE as supported market.",
+      "id": "hikvision_uae_products",
+      "enabled": false,
+      "country": "ARE",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "default_event_type": "product_listing",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "United Arab Emirates",
+        "subcategory": "Products",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Hikvision product catalog — Morocco as supported market.",
+      "id": "hikvision_morocco_products",
+      "enabled": false,
+      "country": "MAR",
+      "vendor": "Hikvision",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "default_event_type": "product_listing",
+      "method": "GET",
+      "url": "https://www.hikvision.com/content/hikvision/us-en/search/jcr:content/root/responsivegrid/new_filter_search.json",
+      "headers": {
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "https://www.hikvision.com/",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "clientid": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "cookies": {
+        "AWSALB": "PASTE_FRESH_VALUE",
+        "KAPTCHA_SESSION_KEY": "PASTE_FRESH_VALUE",
+        "clientId": "26686540-639f-4d6d-a23e-ceba514200ab"
+      },
+      "params": {
+        "keyword": "Morocco",
+        "subcategory": "Products",
+        "num": 10,
+        "daterange": "undefined"
+      },
+      "pagination": { "size": 10, "offset_based": true, "start_param": "start", "start": 0 },
+      "response": {
+        "results_path": ["data", "result"],
+        "total_path": ["data", "recordCount"],
+        "next_page_path": ["data", "nextPage"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "documentTime",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "ZTE global search — no bot protection, pure POST. Results at bo.data, total at bo.total. title and content fields contain HTML spans (stripped automatically). Pagination: 'page' (1-based). Both surveillance and infrastructure results captured.",
+      "id": "zte_egypt",
+      "enabled": true,
+      "country": "EGY",
+      "vendor": "ZTE",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "POST",
+      "url": "https://api-www.zte.com.cn/rest/isearchv3/search",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "*/*",
+        "Origin": "https://www.zte.com.cn",
+        "Referer": "https://www.zte.com.cn/global/search.html?keyword=Egypt",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+      },
+      "payload": {
+        "keyword": "Egypt",
+        "category": "news,solution,product",
+        "sortType": "RELEVANCE",
+        "site": "global",
+        "page": 1,
+        "pageSize": 20
+      },
+      "pagination": { "size": 20, "page_param": "page", "size_param": "pageSize" },
+      "response": {
+        "results_path": ["bo", "data"],
+        "total_path": ["bo", "total"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "publishTime",
+        "snippet_field": "content"
+      }
+    },
+    {
+      "id": "zte_uae",
+      "enabled": true,
+      "country": "ARE",
+      "vendor": "ZTE",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "POST",
+      "url": "https://api-www.zte.com.cn/rest/isearchv3/search",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "*/*",
+        "Origin": "https://www.zte.com.cn",
+        "Referer": "https://www.zte.com.cn/global/search.html?keyword=United+Arab+Emirates",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+      },
+      "payload": {
+        "keyword": "United Arab Emirates",
+        "category": "news,solution,product",
+        "sortType": "RELEVANCE",
+        "site": "global",
+        "page": 1,
+        "pageSize": 20
+      },
+      "pagination": { "size": 20, "page_param": "page", "size_param": "pageSize" },
+      "response": {
+        "results_path": ["bo", "data"],
+        "total_path": ["bo", "total"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "publishTime",
+        "snippet_field": "content"
+      }
+    },
+    {
+      "id": "zte_morocco",
+      "enabled": true,
+      "country": "MAR",
+      "vendor": "ZTE",
+      "vendor_chinese": true,
+      "source_type": "vendor",
+      "source_language": "en",
+      "method": "POST",
+      "url": "https://api-www.zte.com.cn/rest/isearchv3/search",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "*/*",
+        "Origin": "https://www.zte.com.cn",
+        "Referer": "https://www.zte.com.cn/global/search.html?keyword=Morocco",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+      },
+      "payload": {
+        "keyword": "Morocco",
+        "category": "news,solution,product",
+        "sortType": "RELEVANCE",
+        "site": "global",
+        "page": 1,
+        "pageSize": 20
+      },
+      "pagination": { "size": 20, "page_param": "page", "size_param": "pageSize" },
+      "response": {
+        "results_path": ["bo", "data"],
+        "total_path": ["bo", "total"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "publishTime",
+        "snippet_field": "content"
+      }
+    },
+    {
+      "_comment": "Stub — paste GET endpoint from devtools once found",
+      "id": "mcit_egypt",
+      "enabled": false,
+      "country": "EGY",
+      "vendor": "various",
+      "vendor_chinese": false,
+      "source_type": "buyer_gov",
+      "source_language": "en",
+      "method": "GET",
+      "url": "https://mcit.gov.eg/en/search",
+      "headers": {
+        "Accept": "application/json, text/plain, */*",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+      },
+      "params": {
+        "q": "contract OR agreement OR deployment OR MoU",
+        "page": 1
+      },
+      "pagination": { "size": 20, "page_param": "page", "start": 1 },
+      "response": {
+        "results_path": ["results"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "date",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Stub — paste GET/POST endpoint from devtools once found",
+      "id": "tdra_uae",
+      "enabled": false,
+      "country": "ARE",
+      "vendor": "various",
+      "vendor_chinese": false,
+      "source_type": "buyer_gov",
+      "source_language": "en",
+      "method": "GET",
+      "url": "https://tdra.gov.ae/en/search",
+      "headers": {
+        "Accept": "application/json, text/plain, */*",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+      },
+      "params": {
+        "q": "contract OR procurement OR agreement OR deployment",
+        "page": 1
+      },
+      "pagination": { "size": 20, "page_param": "page", "start": 1 },
+      "response": {
+        "results_path": ["results"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "date",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Stub — paste GET/POST endpoint from devtools once found",
+      "id": "add_morocco",
+      "enabled": false,
+      "country": "MAR",
+      "vendor": "various",
+      "vendor_chinese": false,
+      "source_type": "buyer_gov",
+      "source_language": "fr",
+      "method": "GET",
+      "url": "https://add.gov.ma/search",
+      "headers": {
+        "Accept": "application/json, text/plain, */*",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+      },
+      "params": {
+        "q": "contrat OR accord OR déploiement OR marché",
+        "page": 1
+      },
+      "pagination": { "size": 20, "page_param": "page", "start": 1 },
+      "response": {
+        "results_path": ["results"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "date",
+        "snippet_field": "description"
+      }
+    },
+    {
+      "_comment": "Stub — marchespublics.gov.ma formal tender notices",
+      "id": "marchespublics_morocco",
+      "enabled": false,
+      "country": "MAR",
+      "vendor": "various",
+      "vendor_chinese": false,
+      "source_type": "buyer_gov",
+      "source_language": "fr",
+      "method": "GET",
+      "url": "https://www.marchespublics.gov.ma/pmmp/search",
+      "headers": {
+        "Accept": "application/json, text/plain, */*",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+      },
+      "params": {
+        "q": "surveillance OR sécurité OR numérique OR Huawei OR ZTE",
+        "page": 1
+      },
+      "pagination": { "size": 20, "page_param": "page", "start": 1 },
+      "response": {
+        "results_path": ["results"],
+        "title_field": "title",
+        "url_field": "url",
+        "date_field": "date",
+        "snippet_field": "description"
+      }
+    }
+  ]
+}
